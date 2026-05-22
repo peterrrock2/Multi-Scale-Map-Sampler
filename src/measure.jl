@@ -162,8 +162,8 @@ function get_cut_edge_weights(
         nbr_district = get_district(partition, nbr)
         if nbr_district == nothing
             cut_edge_sum += get_cut_edge_weights(partition, node, district,
-                fine_nbr_ids_near_node[nbr_id],
-                column, level + 1)
+                                                 fine_nbr_ids_near_node[nbr_id],
+                                                 column, level+1)
         elseif nbr_district < district
             node_level = length(node)
             full_graph = graph.graphs_by_level[level]
@@ -200,8 +200,8 @@ function get_cut_edge_weights(
                 fine_nbr_ids_near_node = graph.fine_neighbors[level][node_id]
                 fine_nbr_ids_near_node = fine_nbr_ids_near_node[nbr_id]
                 cut_edge_sum += get_cut_edge_weights(partition, node, district,
-                    fine_nbr_ids_near_node,
-                    column, level + 1)
+                                                     fine_nbr_ids_near_node,
+                                                     column, level+1)
             elseif nbr_district < district
                 edge = Set([node_id, nbr_id])
                 cut_edge_sum += full_graph.edge_attributes[edge][column]
@@ -264,9 +264,9 @@ function get_log_spanning_trees(
     if level < subgraph.parent.num_levels
         for node in keys(node_set)
             log_spanning_trees += get_log_spanning_trees(subgraph,
-                node_tree_counts,
-                node_set[node], node,
-                level + 1)
+                                                         node_tree_counts,
+                                                         node_set[node], node,
+                                                         level+1)
         end
     end
     return log_spanning_trees
@@ -291,12 +291,12 @@ function get_log_linking_edges(
             else
                 max_connections = maximum(cross_district_edges[di, dj, ii]
                                           for ii = 1:num_levels)
-                adjacent_huh = max_connections != 0
+                adjacent_huh = max_connections!=0
                 if !adjacent_huh
                     continue
                 elseif !exists_hierarchical_tree(district_to_nodes[di],
-                    district_to_nodes[dj],
-                    num_levels)
+                                                  district_to_nodes[dj],
+                                                  num_levels)
                     continue
                 end
                 level = maximum(ii for ii = 1:num_levels

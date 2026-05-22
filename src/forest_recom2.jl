@@ -947,24 +947,24 @@ function sample_merged_tree2(
     multiscale_cuttable_tree₂ = MultiScaleCuttableTree(graph.num_levels)
     pop₁ = partition.dist_populations[D₁]
     pop₂ = partition.dist_populations[D₂]
-    exterior_decorators₁ = Dict{Tuple,Dict{Tuple,Int}}(specified_edge[1] =>
-        Dict(specified_edge[2] =>
-            pop₂))
-    exterior_decorators₂ = Dict{Tuple,Dict{Tuple,Int}}(specified_edge[2] =>
-        Dict(specified_edge[1] =>
-            pop₁))
+    exterior_decorators₁ = Dict{Tuple,Dict{Tuple,Int}}(specified_edge[1]=>
+                                                  Dict(specified_edge[2]=>
+                                                       pop₂))
+    exterior_decorators₂ = Dict{Tuple,Dict{Tuple,Int}}(specified_edge[2]=>
+                                                  Dict(specified_edge[1]=>
+                                                       pop₁))
     construct_cuttable_tree!(multiscale_cuttable_tree₁, subgraph₁, constraints,
-        ext_decorators=exterior_decorators₁, rng=rng)
+                             ext_decorators=exterior_decorators₁, rng=rng)
     # println("construct_cuttable_tree on D2")
     construct_cuttable_tree!(multiscale_cuttable_tree₂, subgraph₂, constraints,
-        ext_decorators=exterior_decorators₂, rng=rng)
+                             ext_decorators=exterior_decorators₂, rng=rng)
     cuttable_edges = Set{Tuple}([Tuple(edge)])
     get_all_cuttable_edges!(cuttable_edges, multiscale_cuttable_tree₁)
     get_all_cuttable_edges!(cuttable_edges, multiscale_cuttable_tree₂)
     edge_prob = get_probability_of_edge(cuttable_edges) #, edge)
 
     old_tree = ([multiscale_cuttable_tree₁, multiscale_cuttable_tree₂],
-        [Set(specified_edge)])
+                [Set(specified_edge)])
     return old_tree, edge_prob
 end
 
